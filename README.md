@@ -471,6 +471,52 @@ Un assistant conversationnel local utilisant Ollama est également présent. Cet
 
 Pour l'utiliser, installer et démarrer Ollama localement, puis rendre le modèle `llama3.2:1b` disponible. L'assistant peut fournir des réponses partielles si Ollama ou le modèle ne sont pas disponibles ; cela n'ajoute pas d'historique d'hôte à la prédiction.
 
+### RAG documentaire interne : fonctionnement
+
+L'assistant inclut un RAG (*Retrieval-Augmented Generation*) documentaire conçu pour retrouver des passages dans la documentation du projet et les transmettre au modèle de langage comme contexte. Il est distinct du moteur qui sélectionne les annonces comparables et calcule les statistiques de marché : ces calculs restent déterministes et sont effectués en Python.
+
+#### Corpus interrogé
+
+Le corpus est constitué de fichiers versionnés dans le dépôt, sans recherche sur le Web ni source documentaire externe :
+
+- le rapport final SmartRent ;
+- les documents pédagogiques : rapport, synthèse exécutive, chronologie, glossaire, inventaire des notebooks et matrice de traçabilité ;
+- le tableau `comparaison_experiences.csv` ;
+- le guide de l'application `app/README.md` ;
+- la page « À propos » de l'application `app/pages/apropos.py`.
+
+Les fichiers sont lus en local, en lecture seule. Les sources et les sections sont conservées pour pouvoir montrer la provenance des passages retrouvés. Si un fichier du corpus n'est pas présent, il n'est pas remplacé par un contenu inventé.
+
+#### Découpage et recherche
+
+Les fichiers Markdown sont d'abord séparés selon leurs titres (`#`, `##`, etc.). Les sections longues sont ensuite découpées en fenêtres d'au plus **1 200 caractères**, avec un chevauchement de **150 caractères**. Les autres fichiers, dont le CSV, sont découpés en fenêtres de même taille. Chaque passage conserve le chemin de son fichier source et, si disponible, le titre de sa section.
+
+À chaque question :
+
+1. Le système construit un vecteur TF-IDF pour chacun des passages et pour la question. La vectorisation utilise les unigrammes et bigrammes, sans tenir compte de la casse et en normalisant les accents.
+2. Il calcule la similarité cosinus entre la question et les passages.
+3. Il renvoie au plus **quatre passages** ayant un score strictement positif, classés par score. Il n'y a pas de seuil minimal supplémentaire.
+4. Les passages et leurs métadonnées — chemin source, section, score et extrait — sont ajoutés au contexte documentaire fourni à l'assistant. L'interface affiche les sources, les sections, les scores et un extrait.
+
+Les passages sont chargés une fois par processus Streamlit et conservés dans le cache mémoire. En revanche, le vecteur TF-IDF et les similarités sont recalculés pour chaque question : le projet ne stocke pas d'index de recherche sur disque.
+
+#### Rôle du RAG et du modèle de langage
+
+Quand une réponse générative est nécessaire, le contexte documentaire récupéré est transmis à Ollama avec les autres faits vérifiés : la prédiction du logement actif, les comparables trouvés par Python, les statistiques calculées et les avertissements. Le modèle `llama3.2:1b`, exécuté localement sur CPU, sert à formuler une réponse en français, en anglais ou en arabe ; il ne remplace ni la recherche des comparables, ni les calculs, ni le modèle de prix.
+
+Certaines réponses — par exemple les listes de comparables ou des réponses numériques déjà calculées — sont rendues directement par du code déterministe plutôt que générées par le LLM. Si Ollama est indisponible ou renvoie une réponse invalide, l'assistant utilise un repli déterministe et peut fournir une réponse partielle.
+
+#### Limites à connaître
+
+- La recherche TF-IDF est lexicale : elle s'appuie sur les mots et expressions présents dans la question et les passages. Ce n'est pas une recherche sémantique par embeddings ; une formulation très différente de celle des documents peut ne pas retrouver le passage pertinent.
+- Le RAG porte sur la documentation listée ci-dessus, pas sur l'ensemble des données Airbnb. Les comparables et les statistiques de marché proviennent d'un autre pipeline Python.
+- Les quatre meilleurs passages ne garantissent pas une couverture complète de la question. Le modèle peut mal interpréter un extrait ; les réponses doivent être vérifiées en consultant les sources affichées.
+- Le corpus peut comporter des informations contradictoires. Le prompt demande de ne pas masquer les contradictions et de privilégier les faits vérifiés, mais cela ne garantit pas leur résolution automatique.
+- Si aucun passage pertinent n'obtient de score positif, aucun résultat documentaire n'est renvoyé ; l'assistant doit alors s'abstenir ou répondre seulement à partir des autres faits vérifiés disponibles.
+- La génération dépend de la disponibilité locale d'Ollama et du modèle `llama3.2:1b`. Le RAG documentaire et les calculs Python restent séparés de l'entraînement et de l'inférence du modèle de prix.
+
+L'implémentation se trouve dans [`src/chatbot/docs_rag.py`](./src/chatbot/docs_rag.py) ; son intégration à l'assistant dans [`src/chatbot/assistant.py`](./src/chatbot/assistant.py) et [`src/chatbot/prompts.py`](./src/chatbot/prompts.py). Le cache et l'affichage des sources sont gérés par [`app/pages/smartrent_ai_assistant.py`](./app/pages/smartrent_ai_assistant.py).
+
 ---
 
 ## 15. Installation et environnement
