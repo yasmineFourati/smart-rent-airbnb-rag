@@ -427,42 +427,49 @@ Ils constituent une référence historique pour les travaux futurs, et non une p
 
 ## 14. Architecture de l'application
 
-Le projet contient une application développée avec **Streamlit**.
+Le projet contient une application de démonstration développée avec **Streamlit**.
 
-Le point d'entrée actuellement observé est :
+Le point d'entrée est :
 
-`app/main.py`
+`app/Home.py`
 
 L'architecture applicative comprend notamment :
 
-- `app/` : interface utilisateur.
-- `src/config.py` : configuration du modèle.
-- `src/artifacts.py` : gestion des artefacts.
-- `src/tabular.py` : traitement des variables tabulaires.
-- `src/text.py` : traitement textuel.
-- `src/inference.py` : logique d'inférence.
-- Modules de validation, cartographie, formatage et interface.
-- `src/chatbot/` : assistant conversationnel.
+- `app/Home.py` : point d'entrée et navigation entre les cinq pages.
+- `app/pages/` : estimation, résultat, carte, assistant conversationnel et présentation du projet.
+- `app/assets/` : ressources cartographiques et visuelles nécessaires à l'interface.
+- `src/config.py` : configuration du modèle et des artefacts requis.
+- `src/artifacts.py` : chargement et contrôle des artefacts en lecture seule.
+- `src/tabular.py`, `src/text.py` et `src/inference.py` : préparation des entrées et prédiction.
+- `src/chatbot/` : assistant conversationnel local, distinct du modèle de prédiction.
+- `tests/` : tests unitaires et d'intégration.
 
-L'application historique repose sur le pipeline D200.
+L'application repose sur le candidat expérimental `D200__HGB` décrit plus haut. Elle ne réentraîne pas le modèle : elle transforme l'annonce, puis appelle `predict`.
 
-**Condition d'exécution :** les artefacts nécessaires au modèle doivent être disponibles localement. Ils ne sont pas inclus dans le dépôt public par défaut.
+**Important :** les artefacts du modèle ne sont pas distribués dans le dépôt public. L'application ne peut produire de prédiction que si les quatre fichiers suivants sont fournis localement aux chemins attendus :
 
-La commande de lancement associée au point d'entrée observé est :
-
-```bash
-streamlit run app/main.py
+```text
+artifacts/multimodal_early_fusion/notebook09/models/D200__HGB.joblib
+artifacts/multimodal_early_fusion/notebook09/models/hgb_tabular_preprocessor.joblib
+artifacts/tfidf_campaign/run_20261210_152607_438156/tfidf_description_vectorizer.joblib
+artifacts/svd_campaign/run_20261210_153126/svd_description_200.joblib
 ```
 
-La disponibilité effective de l'application dépend de l'environnement, des dépendances et des artefacts locaux requis.
+Le dépôt ne fournit pas de lien de téléchargement pour ces artefacts. Ils doivent être générés ou obtenus à partir des expérimentations autorisées du projet.
+
+Depuis la racine du dépôt, après installation des dépendances et mise en place des artefacts :
+
+```bash
+python -m streamlit run app/Home.py
+```
+
+Ouvrir ensuite <http://localhost:8501>.
 
 ### Assistant conversationnel
 
-Un module chatbot local utilisant Ollama est présent.
+Un assistant conversationnel local utilisant Ollama est également présent. Cette fonctionnalité est optionnelle et indépendante de la prédiction.
 
-Il dépend notamment du service Ollama et du modèle `llama3.2:1b`.
-
-Cette fonctionnalité est optionnelle et nécessite une configuration locale supplémentaire. Elle ne doit pas être considérée comme garantie sur tous les environnements.
+Pour l'utiliser, installer et démarrer Ollama localement, puis rendre le modèle `llama3.2:1b` disponible. L'assistant peut fournir des réponses partielles si Ollama ou le modèle ne sont pas disponibles ; cela n'ajoute pas d'historique d'hôte à la prédiction.
 
 ---
 
@@ -470,102 +477,70 @@ Cette fonctionnalité est optionnelle et nécessite une configuration locale sup
 
 ### Prérequis
 
-- Python compatible avec les dépendances du projet.
+- Python compatible avec les versions épinglées dans `requirements-app.txt`.
 - Git.
-- Un environnement virtuel Python.
+- Un environnement virtuel Python (recommandé).
 
-### Création de l'environnement
-
-Sous Windows PowerShell :
+### Windows — PowerShell
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements-app.txt
+python -m streamlit run app\Home.py
 ```
 
-### Installation des dépendances applicatives
+### macOS / Linux
 
 ```bash
-pip install -r requirements-app.txt
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements-app.txt
+python -m streamlit run app/Home.py
 ```
 
-Le fichier de dépendances applicatives doit être vérifié avant publication.
-
-En particulier, le module chatbot utilise `requests`, qui a été identifié dans les imports du code mais n'est pas actuellement déclaré dans `requirements-app.txt`.
-
-Deux possibilités pourront être étudiées avant publication :
-
-- Ajouter `requests` à `requirements-app.txt` si le chatbot fait partie de l'installation standard.
-- Séparer les dépendances de l'application principale et celles du chatbot dans un fichier dédié, par exemple `requirements-chatbot.txt`.
-
-Cette organisation reste à décider. Le fichier `requirements-chatbot.txt` n'est pas présenté comme existant à ce stade.
-
-Les dépendances destinées aux notebooks de recherche et aux expérimentations pourront être documentées séparément afin de ne pas imposer des bibliothèques inutiles à l'application.
-
-### Exécution
-
-```bash
-streamlit run app/main.py
-```
-
-Le point d'entrée actuellement observé est `app/main.py`. La commande devra être vérifiée dans l'environnement cible de publication.
-
-L'exécution complète nécessite également les artefacts du modèle D200.
+Ces commandes installent les dépendances applicatives et de test listées dans `requirements-app.txt`. Les dépendances nécessaires pour exécuter les notebooks de recherche peuvent différer. Le démarrage de l'application nécessite aussi les quatre artefacts D200 indiqués dans la section précédente.
 
 ---
 
 ## 16. Structure du dépôt
 
-La structure ci-dessous représente la **structure cible de publication**, après sélection des fichiers.
-
-Elle ne correspond pas exactement à l'arborescence actuelle du dépôt de travail, qui contient également des données, notebooks, artefacts locaux et environnements non destinés à la publication.
+Voici les principaux éléments réellement suivis par Git :
 
 ```text
-smartrent-coldstart-paris/
-│
-├── README.md
-├── .gitignore
-├── requirements-app.txt
-│
+.
 ├── app/
-│   ├── pages/
-│   └── main.py
-│
-├── src/
-│   ├── config.py
-│   ├── artifacts.py
-│   ├── tabular.py
-│   ├── text.py
-│   ├── inference.py
-│   └── ...
-│
-├── scripts/
-│
-├── tests/
-│
+│   ├── Home.py
+│   ├── README.md
+│   ├── assets/
+│   ├── components/
+│   └── pages/
+├── documentation/
 ├── notebooks/
-│   ├── 01_...
-│   ├── ...
-│   └── 11_...
-│
-└── documentation/
+├── scripts/
+├── src/
+│   └── chatbot/
+├── tests/
+├── .gitignore
+├── README.md
+└── requirements-app.txt
 ```
 
-Cette structure est indicative. La sélection définitive des fichiers sera réalisée avant la publication.
-
-Les données, modèles, embeddings, caches, environnements virtuels et artefacts volumineux sont exclus par défaut.
+Les données locales (`data/raw`, `data/processed` et `notebooks/data`), les artefacts de modèles (`artifacts`), les environnements virtuels, les caches et certains rapports locaux sont exclus par `.gitignore`. Les notebooks publiés conservent leur code et leur documentation, mais pas les sorties calculées. Il faut donc fournir les données et artefacts localement pour reproduire les expériences ou exécuter l'application.
 
 ---
 
 ## 17. Tests et validation technique
 
-Une suite de tests basée sur `pytest` est présente dans le projet.
+La suite de tests utilise `pytest`. Depuis la racine du dépôt, avec les dépendances installées et les artefacts locaux requis :
 
-Son exécution a été validée dans l'environnement local lors des audits.
+```bash
+python -m pytest tests -q
+```
 
-Cette information décrit l'état observé au moment des audits et ne constitue pas une garantie de fonctionnement dans tous les environnements.
-
-Les tests devront être réexécutés dans l'environnement de publication après la préparation du dépôt et la vérification des dépendances.
+Dernière vérification locale : **207 tests réussis** (14 décembre 2026). Un clone public ne contient pas les artefacts et les jeux de données ignorés ; certains tests d'intégration nécessitent donc de les préparer localement avant de pouvoir reproduire ce résultat.
 
 ---
 
@@ -674,9 +649,9 @@ D'autres bibliothèques pourront être utilisées dans les expérimentations fut
 
 ## 22. Licence et utilisation des données
 
-La licence du code source reste à définir avant la publication.
+À ce jour, aucun fichier `LICENSE` n'est inclus dans le dépôt. La publication sur GitHub ne constitue donc pas une licence accordant des droits de réutilisation, de modification ou de redistribution du code ; contacter l'auteur pour toute demande de ce type.
 
-Les données Inside Airbnb, les données dérivées, les identifiants, les partitions et les artefacts de modèles ne sont pas redistribués dans ce dépôt par défaut.
+Les données Inside Airbnb, les données dérivées, les identifiants, les partitions et les artefacts de modèles ne sont pas redistribués dans ce dépôt.
 
 Toute redistribution des données Inside Airbnb ou de données dérivées devra respecter les conditions de la source et faire l'objet d'une vérification préalable.
 

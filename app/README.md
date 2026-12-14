@@ -14,24 +14,26 @@ d'historique d'hôte (ancienneté, avis, Superhost, occupation) n'est utilisée.
 
 ## 1. Lancement
 
-Depuis la racine du projet (obligatoire : `.streamlit/config.toml` doit être
-détecté) :
+Depuis la racine du dépôt (nécessaire pour que les chemins de configuration
+soient résolus correctement) :
 
-```bat
-.venv-gpu\Scripts\python.exe -m streamlit run app\Home.py
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-app.txt
+python -m streamlit run app\Home.py
 ```
 
-Puis ouvrir <http://localhost:8501>.
+Sous macOS/Linux, active l'environnement avec `source .venv/bin/activate` et
+lance `python -m streamlit run app/Home.py`. Puis ouvrir
+<http://localhost:8501>.
 
-### Installation des dépendances (une seule fois)
+### Artefacts nécessaires
 
-```bat
-.venv-gpu\Scripts\python.exe -m pip install -r requirements-app.txt
-```
-
-Seules 3 dépendances d'interface sont ajoutées au projet : `streamlit`,
-`folium`, `streamlit-folium` (+ `pytest` pour les tests). Aucune autre
-installation n'est nécessaire.
+Les quatre artefacts D200 sont exclus du dépôt. L'application doit les trouver
+aux chemins définis dans `src/config.py` avant de pouvoir produire une
+estimation. Les données Airbnb et les artefacts ne sont pas téléchargés
+automatiquement.
 
 ---
 
@@ -127,10 +129,13 @@ réel mais modeste. Voir `app/pages/apropos.py` et `src/config.py`.
 ## 5. Tests
 
 ```bat
-.venv-gpu\Scripts\python.exe -m pytest tests -q
+python -m pytest tests -q
 ```
 
-**201 tests, tous verts** (dernier lancement : 10 décembre 2026).
+**207 tests réussis** lors du dernier lancement local (14 décembre 2026).
+Cette vérification a été effectuée dans l'environnement de développement avec
+les artefacts et données locaux disponibles ; un clone propre ne les contient
+pas.
 
 | Fichier | Couvre |
 |---|---|
@@ -140,7 +145,7 @@ réel mais modeste. Voir `app/pages/apropos.py` et `src/config.py`.
 | `test_inference.py` | 274 colonnes, float64 conservé, entrée de test **264,4043431317544 = artefact exact**, 30 lignes de validation reproduites à l'identique, robustesse (description vide, salle de bain manquante, HTML/URL), déterminisme, aucun réentraînement |
 | `test_validation.py` | coordonnées hors Paris rejetées, plages numériques, séjour min > max, catégorie inconnue avertit sans bloquer |
 | `test_map.py` | 20 centroïdes réels (somme = 40 326 annonces), GeoJSON officiel 20 entités, cartes Folium construites, **aucun jeton/clé privé** dans le rendu |
-| `test_pages.py` | les 4 pages + le routeur s'exécutent sans exception, aucun champ titre, contenu attendu affiché |
+| `test_pages.py` | les 5 pages + le routeur s'exécutent sans exception, aucun champ titre, contenu attendu affiché |
 
 ---
 
@@ -170,7 +175,7 @@ l'inférence est effectuée **localement**.
 - Les chemins des pages sont relatifs au point d'entrée (`app/`), conformément
   à l'API `st.navigation` / `st.Page` de Streamlit 1.68.
 - Régénérer les centroïdes après changement de dataset :
-  `.venv-gpu\Scripts\python.exe scripts\build_app_assets.py`
+  `python scripts/build_app_assets.py`
 
 ---
 
@@ -304,8 +309,7 @@ pas fabriqué.
    si le modèle est absent. Ollama local service doit tourner.
 2. Lancer l'application :
    ```bat
-   cd /d E:\SmartRent_ColdStart_V2
-   .venv-gpu\Scripts\python.exe -m streamlit run app\Home.py
+   python -m streamlit run app\Home.py
    ```
 3. Page principale : effectuer une estimation → page **SmartRent AI Assistant**.
 4. Poser par exemple :
@@ -319,6 +323,6 @@ pas fabriqué.
 5. Nouvelle prédiction pendant conversation → choisir confirmer / conserver.
    Reset possible. **App SmartRent reste testable même si Ollama est arrêté.**
    ```bat
-   .venv-gpu\Scripts\python.exe -m pytest tests -q
+   python -m pytest tests -q
    ```
    Sous-ensemble : `tests/test_chatbot_*`.
