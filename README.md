@@ -1,4 +1,4 @@
-# SmartRent — Cold-Start Airbnb Price Prediction (Paris)
+# SmartRent — Cold-Start Airbnb Price Prediction with an Integrated RAG Assistant (Paris)
 
 **Estimation du prix affiché par nuitée d'un logement Airbnb à Paris, dans un scénario de nouvel hôte sans historique.**
 

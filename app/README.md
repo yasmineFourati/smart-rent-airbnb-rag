@@ -1,4 +1,4 @@
-# SmartRent Cold-Start — Application d'estimation de nuitée (Paris)
+# SmartRent Cold-Start — Application d'estimation et assistant RAG documentaire (Paris)
 
 Application **Streamlit** en 5 pages qui estime le prix d'une nuitée pour une
 annonce Airbnb **neuve** à Paris, en contexte **cold-start** : aucune variable
