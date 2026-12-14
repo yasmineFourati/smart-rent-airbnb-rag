@@ -1,0 +1,351 @@
+/* ============================================================================
+   SmartRent Cold-Start — thème « Airbnb »
+   Rouge Airbnb primaire, surfaces blanches / gris clair, texte anthracite,
+   accents rouge foncé, coins arrondis, ombres douces, espacement généreux.
+   ========================================================================== */
+
+:root {
+  --sr-red: #ff385c;
+  --sr-red-dark: #c13515;
+  --sr-red-deep: #a4150f;
+  --sr-ink: #222222;
+  --sr-ink-soft: #484848;
+  --sr-muted: #717171;
+  --sr-bg: #f7f7f7;
+  --sr-surface: #ffffff;
+  --sr-border: #ebebeb;
+  --sr-radius: 18px;
+  --sr-shadow: 0 6px 20px rgba(34, 34, 34, 0.08);
+  --sr-shadow-soft: 0 2px 8px rgba(34, 34, 34, 0.06);
+}
+
+/* --- fond global ---------------------------------------------------------- */
+.stApp {
+  background: var(--sr-bg);
+  color: var(--sr-ink);
+  font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+header[data-testid="stHeader"] {
+  background: transparent;
+}
+
+/* --- blocs de contenu ----------------------------------------------------- */
+.block-container {
+  padding-top: 2.2rem;
+  padding-bottom: 3.5rem;
+  max-width: 1180px;
+}
+
+[data-testid="stMainBlockContainer"] {
+  background: transparent;
+}
+
+/* --- titres ---------------------------------------------------------------- */
+h1, h2, h3 {
+  color: var(--sr-ink);
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+h1 { font-size: 2.35rem !important; line-height: 1.15 !important; }
+h2 { font-size: 1.55rem !important; }
+h3 { font-size: 1.15rem !important; }
+
+p, li, label, .stMarkdown {
+  color: var(--sr-ink-soft);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+/* --- cartes / sections ----------------------------------------------------- */
+.sr-card,
+[data-testid="stExpander"] {
+  background: var(--sr-surface);
+  border: 1px solid var(--sr-border);
+  border-radius: var(--sr-radius);
+  box-shadow: var(--sr-shadow-soft);
+  padding: 1.4rem 1.6rem;
+  margin-bottom: 1.4rem;
+}
+
+.sr-section-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--sr-ink);
+  margin: 0.2rem 0 0.6rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.sr-section-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--sr-red);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+/* --- badge « modèle expérimental » ---------------------------------------- */
+.sr-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #fff5f0;
+  border: 1px solid #f4d4c4;
+  color: var(--sr-red-dark);
+  border-radius: 999px;
+  padding: 0.42rem 0.95rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: var(--sr-shadow-soft);
+}
+
+.sr-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sr-red-dark);
+  display: inline-block;
+}
+
+/* --- grand prix ------------------------------------------------------------ */
+.sr-price {
+  background: linear-gradient(135deg, #ffffff 0%, #fff6f7 100%);
+  border: 1px solid var(--sr-border);
+  border-left: 6px solid var(--sr-red);
+  border-radius: var(--sr-radius);
+  box-shadow: var(--sr-shadow);
+  padding: 1.8rem 2rem;
+  margin: 0.6rem 0 1.4rem 0;
+}
+
+.sr-price-value {
+  font-size: 3.4rem;
+  font-weight: 800;
+  color: var(--sr-red-dark);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.sr-price-unit {
+  font-size: 1.1rem;
+  color: var(--sr-muted);
+  font-weight: 600;
+}
+
+/* --- indicateurs (KPI) ----------------------------------------------------- */
+.sr-kpi {
+  background: var(--sr-surface);
+  border: 1px solid var(--sr-border);
+  border-radius: 14px;
+  box-shadow: var(--sr-shadow-soft);
+  padding: 0.95rem 1.1rem;
+}
+
+.sr-kpi-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sr-muted);
+  font-weight: 700;
+  /* Coupe aux espaces uniquement : un mot seul ne doit jamais se
+     fragmenter caractère par caractère (« LA / TIT / UD / E »). */
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.sr-kpi-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--sr-ink);
+  /* Un nombre ne doit jamais se fragmenter (« 48.85 / 660 ») ; une valeur
+     longue peut en revanche couper à l'espace, jamais à l'intérieur d'un mot. */
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* --- notes / encarts honnêteté -------------------------------------------- */
+.sr-note {
+  background: #fffaf5;
+  border: 1px solid #f2e3d5;
+  border-left: 4px solid var(--sr-red-dark);
+  border-radius: 12px;
+  padding: 0.95rem 1.15rem;
+  font-size: 0.9rem;
+  color: var(--sr-ink-soft);
+  line-height: 1.6;
+}
+
+.sr-note strong { color: var(--sr-red-deep); }
+
+.sr-quote {
+  background: var(--sr-surface);
+  border: 1px solid var(--sr-border);
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  font-size: 0.92rem;
+  color: var(--sr-ink-soft);
+  box-shadow: var(--sr-shadow-soft);
+}
+
+/* --- tableau « fiche du modèle » ------------------------------------------ */
+table.sr-card {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--sr-surface);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--sr-shadow-soft);
+  font-size: 0.92rem;
+}
+
+table.sr-card th {
+  text-align: left;
+  padding: 0.7rem 1rem;
+  background: #fafafa;
+  color: var(--sr-ink);
+  font-weight: 700;
+  border-bottom: 1px solid var(--sr-border);
+  width: 34%;
+}
+
+table.sr-card td {
+  padding: 0.7rem 1rem;
+  color: var(--sr-ink-soft);
+  border-bottom: 1px solid var(--sr-border);
+}
+
+/* --- limites scientifiques ------------------------------------------------- */
+ul.sr-limits {
+  background: var(--sr-surface);
+  border: 1px solid var(--sr-border);
+  border-radius: 14px;
+  padding: 1.1rem 1.4rem 1.1rem 2.2rem;
+  box-shadow: var(--sr-shadow-soft);
+}
+
+ul.sr-limits li {
+  margin-bottom: 0.6rem;
+  font-size: 0.93rem;
+}
+
+ul.sr-limits li::marker { color: var(--sr-red); }
+
+/* --- boutons --------------------------------------------------------------- */
+.stButton > button,
+.stFormSubmitButton > button {
+  background: var(--sr-red);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 0.72rem 1.7rem;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: background 0.15s ease, transform 0.1s ease;
+  box-shadow: 0 4px 14px rgba(255, 56, 92, 0.32);
+}
+
+.stButton > button:hover,
+.stFormSubmitButton > button:hover {
+  background: var(--sr-red-dark);
+  color: #ffffff;
+  border: none;
+}
+
+.stButton > button:active { transform: translateY(1px); }
+
+/* boutons secondaires (navigation) */
+.stButton > button[kind="secondary"],
+.stFormSubmitButton > button[kind="secondary"] {
+  background: #ffffff;
+  color: var(--sr-ink);
+  border: 1px solid var(--sr-border);
+  box-shadow: var(--sr-shadow-soft);
+}
+
+.stButton > button[kind="secondary"]:hover {
+  background: #fafafa;
+  color: var(--sr-red-dark);
+  border-color: #f0c8c0;
+}
+
+/* --- champs de formulaire -------------------------------------------------- */
+[data-testid="stTextInput"] input,
+[data-testid="stTextArea"] textarea,
+[data-testid="stNumberInput"] input,
+[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+  background: #ffffff;
+  border: 1px solid #dcdcdc;
+  border-radius: 12px;
+  color: var(--sr-ink);
+}
+
+[data-testid="stTextInput"] input:focus,
+[data-testid="stTextArea"] textarea:focus,
+[data-testid="stNumberInput"] input:focus,
+[data-testid="stSelectbox"] div[data-baseweb="select"]:focus-within {
+  border-color: var(--sr-red);
+  box-shadow: 0 0 0 3px rgba(255, 56, 92, 0.16);
+}
+
+label, [data-baseweb="label"] {
+  font-weight: 600;
+  font-size: 0.86rem;
+  color: var(--sr-ink-soft);
+}
+
+/* --- cartes Folium --------------------------------------------------------- */
+.stAlert, [data-testid="stAlert"] {
+  border-radius: 12px;
+}
+
+/* --- barre latérale -------------------------------------------------------- */
+[data-testid="stSidebar"] {
+  background: #ffffff;
+  border-right: 1px solid var(--sr-border);
+}
+
+[data-testid="stSidebar"] .stMarkdown p,
+[data-testid="stSidebar"] a {
+  color: var(--sr-ink-soft);
+}
+
+[data-testid="stSidebarNav"] a {
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+[data-testid="stSidebarNav"] a[aria-current="page"] {
+  background: #fff1f3;
+  color: var(--sr-red-dark);
+}
+
+/* --- métadonnées / pied de page -------------------------------------------- */
+.sr-footer {
+  border-top: 1px solid var(--sr-border);
+  padding-top: 1rem;
+  margin-top: 2rem;
+  font-size: 0.8rem;
+  color: var(--sr-muted);
+}
+
+.sr-legal {
+  font-size: 0.78rem;
+  color: var(--sr-muted);
+  line-height: 1.55;
+}
+
+/* --- adaptation mobile ----------------------------------------------------- */
+@media (max-width: 768px) {
+  h1 { font-size: 1.75rem !important; }
+  .sr-price-value { font-size: 2.4rem; }
+  .block-container { padding-top: 1.2rem; }
+}

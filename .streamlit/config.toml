@@ -1,0 +1,19 @@
+# Configuration Streamlit — thème SmartRent Cold-Start
+# Rouge Airbnb en couleur primaire, surfaces blanches et gris clair, texte anthracite.
+
+[theme]
+primaryColor = "#FF385C"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F7F7F7"
+textColor = "#222222"
+font = "sans serif"
+
+[server]
+headless = true
+maxMessageSize = 200
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

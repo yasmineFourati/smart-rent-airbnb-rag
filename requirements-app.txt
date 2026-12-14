@@ -1,0 +1,16 @@
+
+streamlit==1.68.0          # st.navigation / st.Page / st.cache_resource / AppTest
+folium==1.0.0              # cartes Leaflet
+streamlit-folium==0.28.1   # pont Streamlit <-> Folium (st_folium)
+
+# --- Modèle et inférence (déjà présentes dans le projet) ---
+scikit-learn==1.9.1        # HistGradientBoostingRegressor, TfidfVectorizer, TruncatedSVD, ColumnTransformer
+numpy==2.4.6
+pandas==3.1.2
+joblib==1.6.0              # chargement des 4 artefacts .joblib
+
+# --- Tests ---
+pytest==9.2.0
+
+# --- Données de test (lecture seule, partition validation uniquement) ---
+pyarrow==26.0.1            # split_assignments.parquet

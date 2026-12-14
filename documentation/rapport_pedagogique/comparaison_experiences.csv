@@ -1,0 +1,16 @@
+notebook,experience,partition,modalite,modele,n_features,MAE,RMSE,R2,Biais,statut
+07,B0 Tabulaire,validation,tabulaire,Ridge,74,128.763484,283.942029,0.413131,-3.972228,success
+07,B0 Tabulaire,validation,tabulaire,HistGradientBoosting,74,111.774297,263.352609,0.495156,-3.009868,success
+08,TF-IDF titre,validation,titre,Ridge,14243,163.916560,335.849277,0.178948,-13.527379,success
+08,TF-IDF description,validation,description,Ridge,88959,156.986148,322.471094,0.243057,-12.843378,success
+08,SVD description 200,validation,description,Ridge,200,158.653800,333.720532,0.189323,-11.698303,success
+08,SVD description 200,validation,description,HistGradientBoosting,200,160.132281,333.483430,0.190475,-11.144628,success
+08,SVD titre+description 200,validation,texte combine,Ridge,400,153.515357,329.273384,0.210785,-13.469382,success
+09,B0 Tabulaire,validation,tabulaire,HistGradientBoosting,74,111.774297,263.352609,0.495156,-3.009868,success
+09,D200,validation,description+tabulaire,HistGradientBoosting,274,110.546058,269.590866,0.470956,-6.203291,success
+09,F200,validation,titre+description+tabulaire,HistGradientBoosting,474,111.387672,268.671934,0.474556,-5.985788,success
+10,MLP tabulaire,validation,tabulaire,MLP,74,107.530732,276.284938,0.444357,-36.532394,success
+10,MLP description 200,validation,description+tabulaire,MLP,274,111.522107,273.872392,0.454018,-25.532545,success
+10,MLP combiné 100,validation,description+tabulaire,MLP,274,110.795078,278.377045,0.435910,-23.968426,success
+10,MLP combiné 200,validation,titre+description+tabulaire,MLP,474,112.807274,259.554764,0.509612,-25.715757,success
+11,D200,Test,description+tabulaire,HistGradientBoosting,274,115.719328,401.896197,0.313805,-17.353668,success

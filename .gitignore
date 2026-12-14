@@ -1,0 +1,90 @@
+# ============================================================
+# SmartRent - Exclusions pour publication GitHub
+# ============================================================
+
+# Environnements virtuels
+/.venv/
+/.venv-*/
+/.venv-gpu/
+/venv/
+/ENV/
+/env/
+
+# Python et caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.build/
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Tests et outils qualité
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+.cache/
+
+# Jupyter
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# IDE et système
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secrets et identifiants
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*secret*.json
+
+# Fichiers temporaires et logs
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+~$*
+
+# Données Airbnb et dérivées
+/data/raw/
+/data/interim/
+/data/processed/
+/notebooks/data/
+
+# Modèles et artefacts locaux
+/artifacts/
+/models/
+
+# Formats d'artefacts lourds
+*.pt
+*.pth
+*.onnx
+*.npy
+*.npz
+*.h5
+*.hdf5
+
+# Audits et rapports locaux non retenus
+/notebooks/smartrent_global_audit/
+/reports/
+
+# Secrets Streamlit uniquement
+.streamlit/secrets.toml
+.streamlit/*.local.toml
